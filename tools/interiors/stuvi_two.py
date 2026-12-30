@@ -9,6 +9,7 @@ import math
 
 from . import _dorm_rooms_west as R, _facade
 from ._auto.tools import along, around, basics, corner, lights, wall_things
+from . import _agganis_top
 from ._dorm_floors import raise_floors
 from ._dorm_sheets_east import AGGANIS
 from ._materials import M
@@ -111,7 +112,8 @@ def below(I, P, lobby, lift):
     # the flats' floors, 3 to 25: the car stands before the lobby below, the real shafts are in the hall between the towers
     sheet = lambda n: AGGANIS["a" if n < 20 else "20" if n in (20, 22, 24) else "21"]
     raise_floors(I, b, {n - 2: (7.6 + 3.15 * (n - 3), 2.7, str(n), sheet(n)) for n in range(3, 26)}, dict(accent="#AE6040", accent2="#3F5A66", wood="#D3A366", leaf="dw_maple_panel"),
-                 {"lift hall": ("A", [(-1, hall, "back", (30.1, 11.8)), (0, lift, "back", (30.1, 11.8))])})
+                 {"lift hall": ("A", [(-1, hall, "back", (30.1, 11.8)), (0, lift, "back", (30.1, 11.8))])},
+                 top=lambda stairs, cars, look: _agganis_top.top(I, b, 24, stairs, cars, look))
     I.opening(hall, way, at=10.05, w=2.6, h=2.4), I.opening(hall, front, at=10.05, w=2.6, h=2.4)
     steel = dict(leaf="door_steel", style="vision", frame="trim_grey")
     I.door(front, bikes, at=10.05, w=1.5, leaves=2, into=bikes, **steel), I.door(front, trunks, at=19.0, w=1.2, into=trunks, **steel)

@@ -348,6 +348,7 @@ def nightstand(P, wood="walnut", w=.45, d=.38):
 
 
 @part("table_folding", "tables", tint=("top",))
+@part("table_folding_long", "tables", tint=("top",), w=2.438)
 def table_folding(P, top="pale", metal="smoke", w=1.83, d=.76):
     """Folding table for events."""
     P.solid(-w / 2, w / 2, 0, .74, -d / 2, d / 2)

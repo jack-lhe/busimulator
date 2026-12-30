@@ -245,10 +245,36 @@ COURT = dict(
            "own": [(10.0, 8.2), (43.0, 8.2), (5.0, 26.9), (48.0, 26.9)]})
 
 
+# ---- 22 and 24 Buswell Street ---------------------------------------------------------------------------------------------------
+# Two houses back to back, each the other's mirror image, six flats a floor in each: a hall with the front stair, a corridor that steps
+# aside half way, a second stair behind and a way out to the fire escape. The drawings fit the building without stretching. Each house has its own
+# door to the street; the outside of the game has one in the middle, so on the ground floor a lobby joins the two halls (ESTIMATE).
+
+def _well(ground=False):
+    rooms, ways, stairs, flats, second, own = {}, [], {}, [], [], []
+    if ground:
+        rooms = {"entrance": ("corridor", (10.4, 0.45, 12.0, 2.6)), "lobby": ("lobby", (6.95, 2.6, 15.25, 4.4))}
+        ways = [("entrance", "lobby", (11.2, 2.6), "wide")]
+    for t, m in (("22", lambda u: u), ("24", lambda u: round(22.2 - u, 2))):
+        box = lambda u0, v0, u1, v1: (min(m(u0), m(u1)), v0, max(m(u0), m(u1)), v1)
+        rooms[f"front {t}"] = "corridor", box(3.95, 1.9 if ground else 4.35, 6.95, 9.0)
+        rooms[f"corridor {t}"] = "corridor", [(m(u), v) for u, v in ((3.9, 9.0), (5.2, 9.0), (5.2, 16.3), (6.5, 16.3), (6.5, 27.4), (5.4, 27.4), (5.4, 17.6), (0.5, 17.6), (0.5, 16.35), (3.9, 16.35))]
+        rooms[f"back {t}"] = "stair hall", box(6.5, 25.9, 8.9, 30.75)
+        ways += [(f"front {t}", f"corridor {t}", (m(4.55), 9.0), "door"), (f"back {t}", f"corridor {t}", (m(6.5), 26.65), "door")]
+        ways += [(f"front {t}", "lobby", (m(6.95), 3.5), "wide")] if ground else []
+        stairs |= {f"front {t}": (box(4.95, 4.45, 6.85, 8.0), "front"), f"back {t}": (box(6.8, 27.2, 8.55, 30.65), "back")}
+        flats += [(m(5.2), 9.9) if ground else (m(6.1), 9.0), (m(3.95), 7.6), (m(3.9), 9.8), (m(5.4), 21.7), (m(6.5), 20.1), (m(5.4), 26.8)]
+        second.append((m(6.5), 25.4)), own.append((m(0.5), 17.0))
+    return dict(rooms=rooms, ways=ways, stairs=stairs, lifts=[], doors={"flat": flats, "second": second, "own": own})
+
+
+WELL = {"1": _well(True), "a": _well()}
+
+
 # ---- 33 Harry Agganis Way -----------------------------------------------------------------------------------------------------
 # On the drawing the river, the north, is on the left: here it is on the right, so the sheet lies turned by half a turn. The hall of
 # the lifts joins the corridors of two towers; above the nineteenth floor only the northern one goes on. The second floor is the upper
-# half of the lobby; the twenty-sixth is not published.
+# half of the lobby; the twenty-sixth stands in _agganis_top.py.
 
 def _agganis(high=False, office=False):
     """high: above the lower tower. office: the river corner is not a flat."""

@@ -253,6 +253,9 @@ const BY_HAND = {
   'way/130209089': [ // the services desk is 12 m long: two more behind it
     ['services hall', 'staff', 10.72, 38.2, 90, 'work', { rank: 1 }], ['services hall', 'staff', 10.72, 43.3, 90, 'work', { rank: 2 }],
   ],
+  'way/155291470': [ // the 26th floor: who speaks beside the screen, who looks out over the river
+    ['event hall 24', 'guest', 54.75, 21.6, 270, 'give', { like: 1.8 }], ['gallery 24', 'guest', 46.0, 30.2, 0, 'stand', { like: 1.4 }], ['lounge 24', 'guest', 75.9, 24.9, 270, 'phone', { like: 1.4 }],
+  ],
   'way/29863053': [ // the ninth floor: who explains something at the screen, who plays the piano, who walks along the river side
     ['meeting room 8', 'guest', 18.6, 8.0, 80, 'give', { like: 1.6 }], ['meeting room (3) 8', 'guest', 29.45, 10.1, 100, 'give', { like: 1.4 }],
     ['music room 8', 'guest', 8.6, 6.42, 180, 'sitType', { y: 0.05, seat: true, like: 1.8, r: 0.1 }],

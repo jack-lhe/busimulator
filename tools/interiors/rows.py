@@ -8,7 +8,8 @@ is a dormitory, an office or has a common room, a kitchen or a laundry stands on
 import functools
 import math
 
-from . import _facade, _food_shops, _house, _rows_data, _sets
+from . import _facade, _food_shops, _house, _house_floors, _rows_data, _sets
+from . import _residences
 from ._builder import Interior, PlanError
 from ._dress import Dress
 from ._materials import M
@@ -110,8 +111,9 @@ class Room:
         return self
 
 
-def uses(rooms, s, top, rng, fire):
-    """Every room of a house its use: s the row of the table, rooms in the order they are built."""
+def uses(rooms, s, top, rng, fire, told=lambda k: None):
+    """Every room of a house its use: s the row of the table, rooms in the order they are built. told(k): what is published of a floor of a
+    residence (_house_floors.py), or None."""
     use, flags, S = s["use"], s["flags"], _sets
     kind = {"D": "dorm", "O": "office", "C": "dorm"}.get(use, "home")
     flats = use in ("U", "H2", "H3", "S")
@@ -140,7 +142,12 @@ def uses(rooms, s, top, rng, fire):
     large = [("games room", "room", S.games), ("laundry", "kitchen", S.laundry, 2)]
     for k in sorted({r.k for r in rooms}):
         rs = [r for r in rooms if r.k == k and not r.job]
-        if k < 0:
+        t = told(k)
+        if t and not (k == 0 and use == "S"):
+            _published(rs, k, t, flags, fire)
+            if t.flats and k >= 0:
+                _flat(rs, k, use, rng, fire, [])
+        elif k < 0:
             _cellar(rs, use, flags, rng)
         elif k == 0 and use == "S":
             for r in rs:
@@ -288,6 +295,43 @@ def _dormitory(rs, k, flags, rng, fire, large):
         n = 3 if r.area > 25 else 2 if r.area > 11.5 else 1
         r.use(("single", "double", "triple")[n - 1] + " room", "bed", S.dorm, n)
     _spares(rs, large)
+
+
+def _published(rs, k, t, flags, fire):
+    """A floor of a residence whose plan is published: the rooms it shares, so many as are marked there, and a room or a flat for each
+    of its doors. Which room is which is ours: baths where it is dark, the kitchen in a small room, the lounge in a large one."""
+    S, deep = _sets, ("rear2", "wing", "wingend", "wingpass")          # one gets there through a room only
+    kept = next((r for z in ("back", "rear", "front", "hallroom", "inner") for r in rs if r.zone == z and not r.job), None) if t.doors and k <= 0 else None      # behind the wall of the hall, for the doors
+    near = lambda *zones, least=0.0, narrow=1.25: [r for z in zones for r in rs if r.zone == z and r is not kept and not r.job and r.area >= least and r.narrow > narrow]
+    small = ("bath", "bath2", "inner", "hallroom", "back", "rear", "front")
+    if k == 0 and "c" in flags or t.lounges:
+        r = next(iter(near("front", "rear", "back", least=9, narrow=2.2)), None)
+        if r:
+            r.use("common room" if k <= 0 else "lounge", "best", S.common, fire=fire if k == 0 else None, piano=k == 0 and "p" in flags and "m" not in flags)
+    if k == 0 and "m" in flags:
+        r = next(iter(near("back", "rear", "front", least=8, narrow=2.0)), None)
+        if r:
+            r.use("music room", "best", S.music, "piano_upright")
+    for _ in range(t.kitchens):
+        r = next(iter(near("hallroom", "inner", "bath2", "back", "bath", "rear", "front", least=5.2, narrow=1.65)), None)
+        if r:
+            r.use("shared kitchen", "kitchen", S.shared_kitchen, *((4,) if r.area < 12 else ()))
+    for _ in range(t.washrooms):
+        r = next(iter(near(*small[:4], least=2.4)), None) or next(iter(near("back", "rear", "front", least=2.4)), None)
+        if r:
+            r.use("washroom", "bath", S.washroom, 2 if r.area > 7 else 1)
+    if t.laundries:
+        r = next(iter(near("bath2", "bath", "inner", "back", "hallroom", "rear", "front", least=2.6, narrow=1.2)), None)
+        if r:
+            r.use("laundry", "cellar" if k < 0 else "kitchen", S.laundry, 3 if t.laundries > 1 or r.area > 12 else 2 if r.area > 6 else 1)
+    if t.flats and k >= 0:
+        return                                              # the flats: _flat()
+    left = sorted((r for r in rs if not r.job), key=lambda r: (r.zone in deep, not r.light, -r.area))
+    for r in left:
+        if t.doors and r.area > 5.2 and r.narrow > 1.7 and (r.light or r.area > 12 or k < 0):
+            r.use(*(("flat", "room", S.store) if t.flats else ("student room", "bed", S.store)))
+        else:
+            r.use(*(("cellar store", "cellar", S.cellar) if k < 0 and r.area > 9 else ("store", "cellar" if k < 0 else "bed", S.store) if k < 0 else ("closet", "bed", S.closet)))
 
 
 def _offices(rs, k, top, s, rng, fire):
@@ -518,7 +562,9 @@ def walls(b, kit, mats, given, s, plan, door, floors, cellar, lim, tag, odd):
     rooms = [Room(z, k, r, sum(o.w for ops in r.openings.values() for *_, o in ops if o.kind == "window")) for z, k, r in H.rooms]
     for w, c in zip(b.windows, cut):
         w.cut = c
-    return T, H, fin, rooms, uses(rooms, s, floors[-1], rng, fin.f["mantel"])
+    i, n = int(tag) - 1 if tag.strip().isdigit() else 0, max(1, len(s["plans"]))
+    told = lambda k: _house_floors.part(b.ref, k, i, n) if _residences.is_residence(b.ref) else None
+    return T, H, fin, rooms, uses(rooms, s, floors[-1], rng, fin.f["mantel"], told)
 
 
 MEET = {"hall", "stair hall", "entrance hall", "landing", "passage", "common room", "study room", "games room", "music room", "seminar room", "meeting room"}

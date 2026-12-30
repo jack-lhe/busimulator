@@ -8,11 +8,14 @@ import json
 import pathlib
 import re
 
+from . import _house_floors
+
 LIST = pathlib.Path(__file__).resolve().parent / "residences.json"
 _told = json.loads(LIST.read_text())
 RESIDENCES = _told["residences"]                            # {ref: [address, "house" or "hall", source]}
 OPEN, GROUND, PRIVATE = set(_told["open"]), set(_told["ground"]), re.compile(_told["private"])
 
+ROOMS = re.compile(r"room$|^(flat|studio)$|living|kitchen")
 PRIVATE_HOUSES_TOO = False                                  # True: the flats of private houses are shut as well. The owner has not decided
 
 
@@ -67,4 +70,10 @@ def shut(I):
     if not own or kind is None and all(o.a in own for o in I.ports if o.kind == "entry"):      # (a private house with its door right into the kitchen stays as it is)
         return
     behind = before - own - _reached(I, own)                # shared by name, but only a flat leads there
+    closed = {}
+    for r in own | behind:
+        closed.setdefault(r.k, []).append((r.ring, 2 if ROOMS.search(label(r.name)) else 1 if r.area > 5 else 0))
     I.close(own | behind)
+    if kind == "house":                                     # as many doors as the university's plan of the floor has
+        for k, (n, want) in _house_floors.doors(I, closed).items():
+            I.warnings.append(f"floor {k}: {n} doors of rooms or flats, on the published plan {want}")

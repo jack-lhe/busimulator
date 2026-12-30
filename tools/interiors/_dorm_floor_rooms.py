@@ -27,6 +27,15 @@ def lift_hall(D, look):
     R.ends(D)
 
 
+def lobby(D, look):
+    """Of a house without a desk: letters, a bench, a board."""
+    D.lamp("pendant_globe", spacing=3.0)
+    D.wall("mailboxes", "any", front=0.6, tint=look["wood"], step=0.3)
+    D.wall("bench_wood", "any", front=0.7, tint=look["wood"], step=0.3)
+    D.wall("noticeboard", "any", front=0, tint=look["wood"], step=0.3)
+    R.ends(D)
+
+
 def stair_hall(D, look):
     D.lamp("flush_dome", spacing=3.0)
     D.finish()
@@ -118,5 +127,5 @@ def games_room(D, look):
     lounge(D, look)
 
 
-FURNISH = {"corridor": corridor, "lift hall": lift_hall, "stair hall": stair_hall, "washroom": washroom, "lounge": lounge, "study room": study_room,
+FURNISH = {"corridor": corridor, "lobby": lobby, "lift hall": lift_hall, "stair hall": stair_hall, "washroom": washroom, "lounge": lounge, "study room": study_room,
            "laundry": laundry, "shared kitchen": shared_kitchen, "games room": games_room, "basins": basins, "powder room": washroom, "bay": bay, "mail room": mail_room}

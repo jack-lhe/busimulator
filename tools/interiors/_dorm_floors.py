@@ -24,7 +24,7 @@ LOOK = dict(
     wet=dict(floor_mat="tile_grey", wall_mat="#E4E9E6/plaster", ceil_mat="ceiling_white", skirting="trim_grey"),
     lounge=dict(floor_mat="carpet_grey", wall_mat="#E9E2D2/plaster", ceil_mat="ceiling_white", skirting="trim_grey"),
     leaf="door_oak", frame="trim_grey", accent="#C8663A", accent2="#5D8A86", wood="#C9A06C", rail="steel", steps="concrete_polished")
-FINISH = {"corridor": "hall", "lift hall": "lobby", "stair hall": "stair", "washroom": "wet", "laundry": "wet", "shared kitchen": "wet", "basins": "wet", "powder room": "wet"}
+FINISH = {"corridor": "hall", "lift hall": "lobby", "lobby": "lobby", "stair hall": "stair", "washroom": "wet", "laundry": "wet", "shared kitchen": "wet", "basins": "wet", "powder room": "wet"}
 
 
 def ring_of(shape):

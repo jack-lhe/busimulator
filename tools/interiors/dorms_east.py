@@ -13,7 +13,7 @@ plans do not meet (`places`). The stairs join the upper floors only. No names: a
     way/242272535    two towers and the low glass house between them: a lounge with orange and navy sofas, a wall of letter boxes
     way/316156067    the motor hotel of 1963 at 575: the lobby on its deck, marble and mahogany, three glass gates; games and a lounge
     way/1189270380   the brick apartment house of 1924 round its court at 14 Buswell Street: hall, letters, a lounge, a laundry, flats
-    relation/65258   its neighbour of 1914, 22 and 24 Buswell Street, round a light well: the same on a small scale
+    relation/65258   its neighbour of 1914, 22 and 24 Buswell Street: two houses, floor by floor after the published plans
 """
 import math
 
@@ -733,33 +733,10 @@ def court_study(D):
 
 @draws("relation/65258")
 def light_well(I, b):
-    """The passage runs round the well in the middle; its windows look into it."""
-    P = House(I, b, "T7", "U4", "S")
-    P.floors((0.02, 3.0))
-    old = fin("row_tile_red", "#E6DCC6/plaster", "ceiling_white", "oak_dark", dado=("#33473C/wood", 1.1))
-    way = fin("row_boards_dark", "#E9E1CE/plaster", "ceiling_white", "oak_dark")
-    door = P.room(0, "entrance", "hall", (10.45, None, 11.95, 5.68), d.passage, "pendant_globe", 3.0, (), 0, opts=old)
-    hall = P.room(0, "entrance hall", "hall", (7.5, 5.8, 15.2, 9.4), well_hall, opts=old)
-    side = P.room(0, "passage", "hall", (13.75, 9.52, 15.2, 15.9), d.passage, "pendant_globe", 3.0, (), 0, opts=way)
-    wash = P.room(0, "laundry", "cellar", (9.5, 16.02, 15.2, 25.3), well_laundry, opts=fin("east_tile_slate", "#E4E4E0/plaster", "ceiling_white", "trim_white"))
-    I.entry(door, b.doors[0]), P.gap(door, hall, at=11.2, w=1.3), P.gap(hall, side, at=14.47, w=1.2), P.door(side, wash, at=14.4, w=0.9, leaf="door_wood", style="vision")
-    r = flats(P, hall, [((None, None, 10.33, 5.68), 9.2), ((12.07, None, None, 5.68), 13.6), ((None, 5.8, 7.38, 9.4), 7.6), ((15.32, 5.8, None, 11.75), 7.6), ((None, 9.52, 8.8, 16.3), 8.15)], ROOM)
-    flats(P, side, [((15.32, 11.87, None, 17.85), 14.0)], ROOM)
-    f = flats(P, wash, [((15.32, 17.97, None, 23.9), 21.0), ((None, 16.42, 9.38, 25.3), 21.0)], ROOM)
-    q = P.room(0, "flat", "room", None, d.flat_room, opts=ROOM, poly=[(15.32, 24.02), (23, 24.02), (23, 34), (13, 34), (13, 25.42), (15.32, 25.42)])
-    q2 = P.room(0, "flat", "room", (None, 25.42, 9.6, None), d.students_room, 2, opts=ROOM)
-    P.door(q, wash, at=14.4, **STAY), P.door(q2, f[1], at=4.0, **STAY)
-    P.dress()
-
-
-def well_hall(D):
-    d.fix(D, "mailboxes", "back", 9.6, front=0.4, tint="#B9975A"), d.fix(D, "parcels", "back", 11.6, front=0.2), D.wall("bench_wood", "any", front=0.5, tint=OAK), D.wall("noticeboard", "any", front=0, tint=OAK)
-    D.wall("plant_snake", "corner", front=0, tint="#E8E4DA"), lamps(D, "pendant_globe_large", [(9.8, 7.6), (13.0, 7.6)], "#C9A55C")
-    ends(D)
-
-
-def well_laundry(D):
-    d.laundry(D, (("right", 17.0, 5),), (("left", 17.0, 4),), ((12.4, 22.6, 90),), chair=OAK)
+    """Two houses, each with its own stairs and six flats a floor, after the published plans; one door to the street here."""
+    raise_floors(I, b, {k: (0.02 if k == 0 else 4.5 + 3.3 * (k - 1), 4.0 if k == 0 else 3.0, str(k + 1), DS.WELL["a" if k else "1"]) for k in range(4)},
+                 dict(accent="#C98A3A", accent2="#33473C", wood=OAK, leaf="door_wood", frame="oak_dark"))
+    I.entry(next(r for r in I.rooms if r.rect[1] < 1 and r.k == 0), b.doors[0])
 
 
 BUILDINGS = set(HERE)
