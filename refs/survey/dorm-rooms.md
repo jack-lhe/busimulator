@@ -74,6 +74,11 @@ Singles run from closet size to the old parlour: area does not tell for how many
 | 580 Commonwealth | 1; 2 to 10; 11 |
 | 14 Buswell | 1 to 6, each its own |
 
+## How the houses use these numbers
+
+`tools/interiors/_house_floors.py` reads the csv. Only the numbers are taken over; the place of a door is ESTIMATE. Where one drawing or one building of the map holds
+several houses, the numbers are shared out: an odd shared room to the first, an odd door to the last (ESTIMATE). As many baths as rooms: each has its own, no shared washroom.
+
 ## No drawing: 27 residences of the game's list
 
 11 Bay State Road, 59 Bay State Road, 61 Bay State Road, 65 Bay State Road, 68 Bay State Road, 69 Bay State Road, 70 Bay State Road, 71 Bay State Road, 72 Bay State Road (by its place), 73 Bay State Road, 75 Bay State Road, 77 Bay State Road, 96 Bay State Road, 113 Bay State Road, 124 Bay State Road, 131 Bay State Road, 155 Bay State Road, 174 Bay State Road, 189 Bay State Road, 191 Bay State Road, 193 Bay State Road, 858 Beacon Street, 19 Euston Street, 80 Ivy Street, 82 Ivy Street, 2 Raleigh Street, 53 Worthington Road.

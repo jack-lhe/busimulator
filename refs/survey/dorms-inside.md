@@ -46,6 +46,9 @@ Common to all: students' own rooms, flats and offices stay shut. One lift of eac
 ## 14 Buswell Street, way/1189270380, and 22 and 24 Buswell Street, relation/65258
 - Apartment houses of 1924 and 1914, used as residences (`realism/cummington.md`). READ [9]: "many residences have study lounges and laundry facilities on
   site", not which. ESTIMATE: hall, letters, laundry in both; lounge and study room at 14. Flats behind the other windows.
+- 22 and 24 since 29 December 2026 after the published drawing, floors 1 to 4 (`dorm-rooms.md`): two mirrored houses, on each floor six flats, a bent corridor,
+  a stair in front and one behind. READ: number and order of the flats, corridors, stairs. ESTIMATE: metres, and the lobby the two share on the 1st floor.
+  The laundry drawn here before is gone: the drawing shows none.
 
 ## Left out
 - Danielsen Hall (way/29715237) lies about 210 m past the border of the player's world.

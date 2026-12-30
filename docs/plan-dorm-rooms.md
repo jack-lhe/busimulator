@@ -26,7 +26,8 @@ An earlier version of this plan asked for a decision about the rooms themselves.
 | 580 Commonwealth | 2 to 11 | residents' passage |
 | 1019 Commonwealth | 2 to 6 | lobby |
 | 14 Buswell | 2 to 6 | hall |
-| 33 Harry Agganis Way | 3 to 25 | one, from the level below |
+| 22 and 24 Buswell | 1 to 4 | no lift, two stairs a house |
+| 33 Harry Agganis Way | 3 to 25, and 26 by hand (event hall) | one, from the level below |
 | 10 Buick Street | 1 to 17 (corrected; the 18th was there before, its plan is not published) | two, one a slab |
 
 ## How a floor is made
@@ -52,6 +53,7 @@ E or Enter goes. A long list scrolls and fades at its ends. While the panel is t
 
 - `tools/test_dorm_floors.py`: singles, doubles, triples, quads, washrooms, lounges and laundries of every sheet against the published numbers; for suites and flats the number of doors;
   every room of a sheet can be walked to from the lift; every door lies on a corridor.
+- The same test holds the baked small houses against the published numbers, floor by floor.
 - `tools/test_interiors.mjs`: the game's own walking code goes to every room of every floor on foot and by lift, and finds no way into a student's room.
 - `tools/test_lift_panel.mjs`: the list, the keys, and that every lift in the game gives a usable list.
 
@@ -62,10 +64,15 @@ E or Enter goes. A long list scrolls and fades at its ends. While the panel is t
 3. **610 Beacon**: the annex's levels lie between those of the main house; here they are at the same height but for one step of the short lift.
 4. **Warren**: the middle tower is being rebuilt and stays shut. The first takes the drawing of 2026, the third the old one. That both hold for floors 5 or 6 to 18 is ESTIMATE.
 5. **Not published** by the housing office: Kilachand's 9th floor, the 2nd (study rooms) and the 26th of 33 Harry Agganis Way. The first is
-   drawn by hand from its architect's drawing and photographs (`refs/survey/kilachand-ninth.md`), the other two are not built.
+   drawn by hand from its architect's drawing and photographs (`refs/survey/kilachand-ninth.md`), the 26th from the drawing for those who book its hall
+   (`refs/survey/stuvi-inside.md`). For the 2nd see point 8.
 6. **580 Commonwealth**: the ground floor is the restaurant and shared rooms as before, not the ten studios of the published 1st floor.
-7. **Houses**: the about 175 small residences (Bay State Road, Beacon Street, Buswell Street, Park Drive and others), with 22 and 24 Buswell, keep the floors the game already had, made by the rule in
-   `rows.py`. They have no lift. Their plans are counted in `dorm-rooms.csv` but not drawn. That would be the next step: the same engine, a sheet for each house or type of house.
+7. **Houses**: 148 of the about 175 small residences have a published drawing. They keep their walls, made by the rule in `rows.py`; the numbers are now the
+   published ones (`tools/interiors/_house_floors.py`): how many doors of rooms or flats a floor has, and its shared washrooms, kitchens, lounges and laundries.
+   618 of 641 floors have exactly the published number of doors. The other 23 have fewer, because their walls have no room for more; `test_dorm_floors.py` lists them.
+   Of the shared rooms 278 of 336 washrooms, 69 of 85 kitchens and 72 of 82 laundries stand on their floor. WHERE a door stands on its landing is ESTIMATE: these
+   drawings are counted, not traced. The 27 houses without a drawing keep the old rule. Houses have no lift, as in life.
+8. **33 Harry Agganis Way, 2nd floor** (study rooms): no plan is published, so it is not built.
 
 ## What is known
 

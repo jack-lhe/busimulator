@@ -48,6 +48,11 @@ Built: lift halls, two stairs in each slab and corridors; the doors since 29 Dec
 - LOOK (lobby): round pillars in polished metal; ceiling of copper-brown panels with sunken lamps; tall black and white panels; red-orange walls; brown patterned floor; round sofa, teal-grey armchairs on maple feet; plants. Lift hall: maple, dark strips, steel doors on both sides, tan tiles, bright fields in the ceiling.
 - READ (2009): study rooms large and small, media room, two music rooms, laundry with a view of the field, art on floors 1 and 2. READ (2006): first and second floor are service floors (post, study, laundry, vending).
 - The other rooms of the first floor are as before (`dorms-inside-west.md`): places ESTIMATE. The second floor with its study rooms is not built: no plan of it is published. Floors 3 to 25 are (29 December 2026): corridors, stairs, lift hall and flats' doors after the published plans, `dorm-rooms.md`.
+- The 26th floor, a hall for events (`tools/interiors/_agganis_top.py`, 29 December 2026). READ: the drawing for whoever books it
+  (bu.edu/reservations/files/2022/07/33-Agganis-U-Shape.pdf): walls, columns, stairs, lifts, doors, tables with their sizes (8 by 2.5 and 6 by 2.5 feet) and 49 chairs.
+  Its scale is that of the tables; laid on the tower it meets lifts, corridor and stairs of the 25th floor to 0.4 m. PHOTO (bu.edu/meetatbu): wall of boards with the screen,
+  brown carpet, round tables, grey chairs, ceiling of large panels. READ: 3,770 square feet, up to 175 people. ESTIMATE: height of the ceiling (3.9 m), what stands in the
+  pantry, the strip behind the northern stair and the gallery; that the folding wall is open; the northern stair's door, 4 m nearer the hall than drawn.
 - Below. OWNER: residents go down there. NO SOURCE says what is in it. Older plans had two floors of bicycle storage (READ; whether built is not known). Everything there is ESTIMATE: bicycle room, storage, table tennis, a second practice room, recycling. Stair and lift: ESTIMATE.
 
 ## To ask somebody who lives there
